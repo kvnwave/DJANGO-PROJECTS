@@ -9,6 +9,8 @@ urlpatterns = [
     path("accounts/", include("accounts.urls")),
     path("students/", include("students.urls")),
     path("facebook/", include("facebook.urls")),
+    path("shop/", include("shop.urls")),
+    path("api/", include("shop.api_urls")),
 ]
 
 if settings.DEBUG:

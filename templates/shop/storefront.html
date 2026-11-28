@@ -1,0 +1,100 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f3ede1">
+    <title>Pop Mart Collection | Shop</title>
+    <link rel="stylesheet" href="{% static 'css/shop.css' %}">
+</head>
+<body class="shop">
+<main class="collection">
+    <header class="collection-head">
+        <p class="eyebrow">Collection</p>
+        <div class="head-row">
+            <div>
+                <h1>Pop Mart Collection</h1>
+                <p class="lede">Twenty collectible figures, picked for the shelf. Prices in Philippine pesos.</p>
+            </div>
+            <p class="count" id="product-count" aria-live="polite">Loading products&hellip;</p>
+        </div>
+    </header>
+
+    <section class="product-grid" id="product-grid"
+             data-api-url="{% url 'product-list' %}"
+             data-placeholder-url="{% static 'img/products/placeholder.svg' %}"
+             aria-label="Pop Mart products" aria-busy="true">
+        <noscript><p class="noscript">Enable JavaScript to view the collection.</p></noscript>
+    </section>
+
+    <footer class="shop-foot">
+        <p>Credits to POP MART. This is for educational purposes only.</p>
+        <a href="{% url 'product-list' %}">View API</a>
+    </footer>
+</main>
+
+<div class="modal" id="product-modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-description">
+        <button class="modal-close" type="button" aria-label="Close product details" data-close-modal>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+        <div class="modal-media">
+            <img id="modal-image" src="{% static 'img/products/placeholder.svg' %}" alt="">
+        </div>
+        <div class="modal-body">
+            <span class="badge" id="modal-badge" hidden></span>
+            <h2 id="modal-title"></h2>
+            <p class="modal-subtitle" id="modal-subtitle"></p>
+            <p class="modal-price" id="modal-price"></p>
+            <div class="rating" id="modal-rating"></div>
+            <p class="modal-description" id="modal-description"></p>
+            <div class="modal-meta">
+                <p class="modal-stock" id="modal-stock"></p>
+                <a class="modal-source" id="modal-source" href="#" target="_blank" rel="noopener noreferrer">View on Pop Mart</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<template id="product-card-template">
+    <article class="product-card">
+        <div class="card-media">
+            <button class="card-open" type="button">
+                <img src="" alt="" width="900" height="900">
+            </button>
+            <span class="badge" hidden></span>
+            <button class="heart" type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+        </div>
+        <div class="card-body">
+            <h2 class="card-title"></h2>
+            <p class="card-subtitle"></p>
+            <p class="card-price"></p>
+            <div class="card-rating">
+                <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <span class="rating-value"></span>
+                <span class="review-count"></span>
+            </div>
+            <button class="btn details" type="button">
+                View details
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+        </div>
+    </article>
+</template>
+
+<template id="skeleton-template">
+    <article class="product-card skeleton" aria-hidden="true">
+        <div class="skeleton-media"></div>
+        <div class="skeleton-body">
+            <span></span><span></span><span></span><span class="wide"></span>
+        </div>
+    </article>
+</template>
+
+<script src="{% static 'js/shop.js' %}" defer></script>
+</body>
+</html>
