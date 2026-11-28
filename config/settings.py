@@ -45,10 +45,12 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "rest_framework",
     "landing",
     "accounts",
     "students",
     "facebook",
+    "shop",
 ]
 
 MIDDLEWARE = [

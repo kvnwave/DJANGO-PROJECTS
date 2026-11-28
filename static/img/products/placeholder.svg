@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-label="Product image unavailable">
+  <rect width="900" height="900" fill="#efe6d6"/>
+  <g fill="none" stroke="#cdbca4" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M450 250 650 350v200L450 650 250 550V350z"/>
+    <path d="M250 350 450 450l200-100M450 450v200"/>
+  </g>
+  <text x="450" y="730" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="28" fill="#8c7468">Image unavailable</text>
+</svg>
